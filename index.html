@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultra Lüks Plaka Sorgu</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    /* Genel stil */
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: #fff;
+    }
+
+    /* Header */
+    header {
+        padding: 30px;
+        text-align: center;
+        background: rgba(0,0,0,0.4);
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+    header h1 {
+        font-size: 2.8em;
+        letter-spacing: 2px;
+    }
+
+    /* Form */
+    .container {
+        max-width: 500px;
+        margin: 50px auto;
+        background: rgba(255,255,255,0.05);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+        backdrop-filter: blur(10px);
+    }
+
+    .container input[type="text"] {
+        width: 100%;
+        padding: 15px;
+        border-radius: 12px;
+        border: none;
+        margin-bottom: 20px;
+        font-size: 1em;
+    }
+
+    .container button {
+        width: 100%;
+        padding: 15px;
+        font-size: 1em;
+        font-weight: 600;
+        color: #fff;
+        background: linear-gradient(90deg, #ff416c, #ff4b2b);
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .container button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(255,75,43,0.6);
+    }
+
+    /* Sonuç alanı */
+    .result {
+        margin-top: 30px;
+        padding: 20px;
+        background: rgba(0,0,0,0.3);
+        border-radius: 12px;
+        display: none;
+        font-size: 1.1em;
+        line-height: 1.6;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🚘 Ultra Lüks Plaka Sorgu</h1>
+</header>
+
+<div class="container">
+    <input type="text" id="plateInput" placeholder="Plaka girin (Örn: 34ABC123)">
+    <button onclick="sorgula()">Sorgula</button>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+    // Demo veri tabanı (gerçek API bağlanabilir)
+    const demoPlakalar = {
+        "34ABC123": { il: "İstanbul", araç: "BMW X7", renk: "Siyah", yıl: 2024 },
+        "06XYZ789": { il: "Ankara", araç: "Mercedes S-Class", renk: "Beyaz", yıl: 2025 },
+        "35DEF456": { il: "İzmir", araç: "Audi Q8", renk: "Gri", yıl: 2023 }
+    };
+
+    function sorgula() {
+        const input = document.getElementById('plateInput').value.trim().toUpperCase();
+        const resultDiv = document.getElementById('result');
+        if(input === "") {
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML = "⚠ Lütfen bir plaka girin!";
+            return;
+        }
+
+        const data = demoPlakalar[input];
+        if(data) {
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML = `
+                <strong>Plaka:</strong> ${input}<br>
+                <strong>İl:</strong> ${data.il}<br>
+                <strong>Araç:</strong> ${data.araç}<br>
+                <strong>Renk:</strong> ${data.renk}<br>
+                <strong>Yıl:</strong> ${data.yıl}
+            `;
+        } else {
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML = "❌ Bu plakaya ait kayıt bulunamadı.";
+        }
+    }
+</script>
+
+</body>
+</html>
